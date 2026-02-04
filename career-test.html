@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Career Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #e8f4ff;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #4a6bff;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+        }
+        
+        .test-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+            background-color: #f8fbff;
+        }
+        
+        .jobs-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+            background-color: white;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #2a4bd7;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #4a6bff;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            margin-right: 8px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .scale-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 0 5px;
+        }
+        
+        .scale-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+            width: 120px;
+        }
+        
+        .scale-label.left {
+            text-align: left;
+        }
+        
+        .scale-label.right {
+            text-align: right;
+        }
+        
+        .scale-options {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .scale-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 5px;
+        }
+        
+        .scale-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e1eaff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 5px;
+            border: 2px solid transparent;
+        }
+        
+        .scale-number:hover {
+            background-color: #d0dbff;
+            transform: scale(1.1);
+        }
+        
+        .scale-number.selected {
+            background-color: #4a6bff;
+            color: white;
+            border-color: #2a4bd7;
+        }
+        
+        .scale-text {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+            max-width: 80px;
+        }
+        
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background-color: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2a4bd7;
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .results-title {
+            color: #2a4bd7;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .job-match {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .job-rank {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4a6bff;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+        
+        .job-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            color: #4a6bff;
+        }
+        
+        .job-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .job-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .job-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .job-card {
+            background-color: #f8fbff;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .job-card.recommended {
+            border: 2px solid #4a6bff;
+            background-color: #e8f0ff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eaeaea;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .jobs-section {
+                border-top: 1px solid #eaeaea;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simple Career Test</h1>
+            <p class="subtitle">Answer 6 simple questions to see which jobs might be good for you</p>
+        </header>
+        
+        <div class="content">
+            <section class="test-section">
+                <h2 class="section-title">Answer These Questions</h2>
+                <div id="questions-container">
+                    <!-- Questions will be loaded here -->
+                </div>
+                
+                <div class="test-controls">
+                    <button id="prev-btn" disabled>
+                        Back
+                    </button>
+                    <button id="next-btn">
+                        Next
+                    </button>
+                </div>
+                
+                <div class="results" id="results">
+                    <h2 class="results-title">Your Best Job Matches</h2>
+                    <p class="result-text">Here are the jobs that might be good for you:</p>
+                    
+                    <div id="job-matches">
+                        <!-- Top 3 jobs will be shown here -->
+                    </div>
+                    
+                    <button id="retake-btn">
+                        Try Again
+                    </button>
+                </div>
+            </section>
+            
+            <section class="jobs-section">
+                <h2 class="section-title">10 Jobs You Will Learn About</h2>
+                <p>Click on a job to learn more about it.</p>
+                
+                <div class="jobs-grid" id="jobs-grid">
+                    <!-- Job cards will be loaded here -->
+                </div>
+                
+                <div id="job-detail" style="margin-top: 20px; padding: 15px; background-color: #f8fbff; border-radius: 8px; display: none;">
+                    <h3 style="color: #2a4bd7; margin-bottom: 10px;" id="selected-job-title"></h3>
+                    <p id="selected-job-description"></p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Made for students to learn about careers</p>
+        </footer>
+    </div>
+
+    <script>
+        // Define the jobs
+        const jobs = [
+            { 
+                id: 'actor', 
+                name: 'Actor/Actress', 
+                icon: 'fas fa-theater-masks',
+                description: 'People who act in plays, movies, or TV shows. They pretend to be different characters.'
+            },
+            { 
+                id: 'athlete', 
+                name: 'Athlete', 
+                icon: 'fas fa-running',
+                description: 'People who are very good at sports. They play games or do sports as their job.'
+            },
+            { 
+                id: 'chef', 
+                name: 'Chef', 
+                icon: 'fas fa-utensils',
+                description: 'People who cook food in restaurants. They make tasty meals for people to eat.'
+            },
+            { 
+                id: 'flight-attendant', 
+                name: 'Flight Attendant', 
+                icon: 'fas fa-plane',
+                description: 'People who help passengers on airplanes. They make sure everyone is safe and comfortable.'
+            },
+            { 
+                id: 'lawyer', 
+                name: 'Lawyer', 
+                icon: 'fas fa-gavel',
+                description: 'People who know the law very well. They help people with legal problems.'
+            },
+            { 
+                id: 'lifeguard', 
+                name: 'Lifeguard', 
+                icon: 'fas fa-swimmer',
+                description: 'People who watch swimmers at pools or beaches. They help if someone is in trouble in the water.'
+            },
+            { 
+                id: 'photographer', 
+                name: 'Photographer', 
+                icon: 'fas fa-camera',
+                description: 'People who take pictures. They capture special moments or make art with photos.'
+            },
+            { 
+                id: 'pilot', 
+                name: 'Pilot', 
+                icon: 'fas fa-plane-departure',
+                description: 'People who fly airplanes. They make sure the plane goes where it needs to go safely.'
+            },
+            { 
+                id: 'singer', 
+                name: 'Singer', 
+                icon: 'fas fa-microphone',
+                description: 'People who sing songs. They perform music for people to listen to.'
+            },
+            { 
+                id: 'waiter', 
+                name: 'Waiter/Waitress', 
+                icon: 'fas fa-concierge-bell',
+                description: 'People who serve food in restaurants. They take orders and bring food to tables.'
+            }
+        ];
+
+        // Define the simple questions with 1-4 scale
+        const questions = [
+            {
+                text: "Do you like working in front of people?",
+                leftLabel: "No, not at all",
+                rightLabel: "Yes, very much",
+                scores: {
+                    actor: [1, 3, 8, 10],
+                    singer: [1, 3, 8, 10],
+                    athlete: [2, 4, 7, 9],
+                    waiter: [2, 4, 7, 9],
+                    flightAttendant: [2, 4, 7, 9],
+                    lawyer: [2, 4, 6, 8],
+                    photographer: [3, 5, 6, 7],
+                    pilot: [3, 5, 6, 7],
+                    chef: [4, 5, 6, 7],
+                    lifeguard: [4, 5, 6, 7]
+                }
+            },
+            {
+                text: "Do you like helping people?",
+                leftLabel: "No, not really",
+                rightLabel: "Yes, I love it",
+                scores: {
+                    lifeguard: [2, 5, 8, 10],
+                    flightAttendant: [2, 5, 8, 10],
+                    waiter: [2, 5, 8, 10],
+                    lawyer: [3, 6, 8, 9],
+                    pilot: [4, 6, 7, 8],
+                    chef: [4, 6, 7, 8],
+                    athlete: [5, 6, 7, 8],
+                    photographer: [5, 6, 7, 8],
+                    actor: [6, 6, 7, 7],
+                    singer: [6, 6, 7, 7]
+                }
+            },
+            {
+                text: "Do you like creative work?",
+                leftLabel: "No, not my style",
+                rightLabel: "Yes, very much",
+                scores: {
+                    actor: [1, 3, 8, 10],
+                    singer: [1, 3, 8, 10],
+                    photographer: [2, 4, 8, 10],
+                    chef: [3, 5, 7, 9],
+                    athlete: [4, 5, 6, 7],
+                    lawyer: [4, 5, 6, 7],
+                    pilot: [4, 5, 6, 7],
+                    flightAttendant: [5, 5, 6, 6],
+                    waiter: [5, 5, 6, 6],
+                    lifeguard: [5, 5, 6, 6]
+                }
+            },
+            {
+                text: "Do you like working in a team?",
+                leftLabel: "No, I work alone",
+                rightLabel: "Yes, I love teams",
+                scores: {
+                    athlete: [2, 4, 8, 10],
+                    waiter: [3, 5, 8, 10],
+                    flightAttendant: [3, 5, 8, 10],
+                    chef: [3, 5, 7, 9],
+                    actor: [4, 6, 7, 8],
+                    singer: [4, 6, 7, 8],
+                    pilot: [4, 6, 7, 8],
+                    lifeguard: [4, 6, 7, 8],
+                    lawyer: [5, 6, 7, 8],
+                    photographer: [6, 7, 7, 8]
+                }
+            },
+            {
+                text: "Do you like fast-paced work?",
+                leftLabel: "No, I like calm",
+                rightLabel: "Yes, I like fast",
+                scores: {
+                    waiter: [2, 4, 8, 10],
+                    chef: [2, 4, 8, 10],
+                    athlete: [3, 5, 8, 10],
+                    flightAttendant: [3, 5, 7, 9],
+                    lifeguard: [4, 6, 7, 8],
+                    pilot: [4, 6, 7, 8],
+                    actor: [5, 6, 7, 8],
+                    singer: [5, 6, 7, 8],
+                    photographer: [5, 6, 7, 8],
+                    lawyer: [6, 7, 7, 8]
+                }
+            },
+            {
+                text: "Are you good with details?",
+                leftLabel: "No, not really",
+                rightLabel: "Yes, very good",
+                scores: {
+                    pilot: [1, 3, 8, 10],
+                    lawyer: [2, 4, 8, 10],
+                    chef: [3, 5, 7, 9],
+                    photographer: [3, 5, 7, 9],
+                    flightAttendant: [4, 6, 7, 8],
+                    lifeguard: [4, 6, 7, 8],
+                    athlete: [5, 6, 7, 8],
+                    actor: [5, 6, 7, 8],
+                    singer: [5, 6, 7, 8],
+                    waiter: [5, 6, 7, 8]
+                }
+            }
+        ];
+
+        // Initialize variables
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let jobScores = {};
+        
+        // Initialize job scores to zero
+        jobs.forEach(job => {
+            // Convert id to match the scoring keys (e.g., flight-attendant -> flightAttendant)
+            const scoreKey = job.id === 'flight-attendant' ? 'flightAttendant' : 
+                            job.id === 'waiter' ? 'waiter' : job.id;
+            jobScores[scoreKey] = 0;
+        });
+        
+        // DOM elements
+        const questionsContainer = document.getElementById('questions-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resultsDiv = document.getElementById('results');
+        const retakeBtn = document.getElementById('retake-btn');
+        const jobsGrid = document.getElementById('jobs-grid');
+        const jobMatchesContainer = document.getElementById('job-matches');
+        const jobDetailDiv = document.getElementById('job-detail');
+        const selectedJobTitle = document.getElementById('selected-job-title');
+        const selectedJobDescription = document.getElementById('selected-job-description');
+        
+        // Initialize the test
+        function initTest() {
+            displayQuestion(currentQuestion);
+            createJobCards();
+        }
+        
+        // Display a question
+        function displayQuestion(index) {
+            questionsContainer.innerHTML = '';
+            
+            const question = questions[index];
+            const questionElement = document.createElement('div');
+            questionElement.className = 'question';
+            
+            // Create the scale options
+            let scaleOptionsHTML = '';
+            for (let i = 1; i <= 4; i++) {
+                const isSelected = userAnswers[index] === i;
+                scaleOptionsHTML += `
+                    <div class="scale-option">
+                        <div class="scale-number ${isSelected ? 'selected' : ''}" data-value="${i}">${i}</div>
+                        <div class="scale-text">${getScaleText(i)}</div>
+                    </div>
+                `;
+            }
+            
+            questionElement.innerHTML = `
+                <div class="question-number">${index + 1}</div>
+                <div class="question-text">${question.text}</div>
+                <div class="scale-container">
+                    <div class="scale-label left">${question.leftLabel}</div>
+                    <div class="scale-options">${scaleOptionsHTML}</div>
+                    <div class="scale-label right">${question.rightLabel}</div>
+                </div>
+            `;
+            
+            questionsContainer.appendChild(questionElement);
+            
+            // Add event listeners to scale numbers
+            document.querySelectorAll('.scale-number').forEach(number => {
+                number.addEventListener('click', function() {
+                    const value = parseInt(this.getAttribute('data-value'));
+                    selectAnswer(index, value);
+                });
+            });
+            
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.textContent = index === questions.length - 1 ? 'See Results' : 'Next';
+            nextBtn.disabled = userAnswers[index] === null;
+        }
+        
+        // Get text for scale numbers
+        function getScaleText(number) {
+            switch(number) {
+                case 1: return "Not at all";
+                case 2: return "A little";
+                case 3: return "Somewhat";
+                case 4: return "Very much";
+                default: return "";
+            }
+        }
+        
+        // Select an answer
+        function selectAnswer(questionIndex, value) {
+            userAnswers[questionIndex] = value;
+            
+            // Update the UI
+            document.querySelectorAll('.scale-number').forEach(number => {
+                number.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            // Enable next button
+            nextBtn.disabled = false;
+        }
+        
+        // Create job cards
+        function createJobCards() {
+            jobsGrid.innerHTML = '';
+            
+            jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.id = `job-${job.id}`;
+                jobCard.innerHTML = `
+                    <div class="job-icon">
+                        <i class="${job.icon}"></i>
+                    </div>
+                    <div class="job-title">${job.name}</div>
+                `;
+                
+                jobCard.addEventListener('click', () => showJobDetails(job));
+                jobsGrid.appendChild(jobCard);
+            });
+        }
+        
+        // Show job details
+        function showJobDetails(job) {
+            selectedJobTitle.textContent = job.name;
+            selectedJobDescription.textContent = job.description;
+            jobDetailDiv.style.display = 'block';
+            
+            // Scroll to description
+            jobDetailDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Calculate results
+        function calculateResults() {
+            // Reset scores
+            Object.keys(jobScores).forEach(key => {
+                jobScores[key] = 0;
+            });
+            
+            // Calculate scores based on answers
+            userAnswers.forEach((answer, questionIndex) => {
+                if (answer !== null) {
+                    const question = questions[questionIndex];
+                    Object.keys(question.scores).forEach(jobKey => {
+                        // answer is 1-4, but array index is 0-3
+                        jobScores[jobKey] += question.scores[jobKey][answer - 1];
+                    });
+                }
+            });
+            
+            // Convert job scores to array and sort
+            const jobScoreArray = [];
+            Object.keys(jobScores).forEach(jobKey => {
+                // Convert key back to job id for display
+                const jobId = jobKey === 'flightAttendant' ? 'flight-attendant' : 
+                             jobKey === 'waiter' ? 'waiter' : jobKey;
+                const job = jobs.find(j => j.id === jobId);
+                if (job) {
+                    jobScoreArray.push({
+                        id: job.id,
+                        name: job.name,
+                        icon: job.icon,
+                        description: job.description,
+                        score: jobScores[jobKey],
+                        percentage: Math.round((jobScores[jobKey] / 60) * 100)
+                    });
+                }
+            });
+            
+            // Sort by score (descending)
+            jobScoreArray.sort((a, b) => b.score - a.score);
+            
+            return jobScoreArray;
+        }
+        
+        // Display results
+        function displayResults() {
+            const results = calculateResults();
+            
+            // Show results section
+            questionsContainer.style.display = 'none';
+            document.querySelector('.test-controls').style.display = 'none';
+            resultsDiv.style.display = 'block';
+            
+            // Display top 3 jobs
+            jobMatchesContainer.innerHTML = '';
+            const topJobs = results.slice(0, 3);
+            
+            topJobs.forEach((job, index) => {
+                const rank = index + 1;
+                const jobMatch = document.createElement('div');
+                jobMatch.className = 'job-match';
+                jobMatch.innerHTML = `
+                    <div class="job-rank">#${rank}</div>
+                    <div class="job-icon">
+                        <i class="${job.icon}"></i>
+                    </div>
+                    <div class="job-info">
+                        <div class="job-name">${job.name}</div>
+                        <div class="job-description">${job.description}</div>
+                    </div>
+                `;
+                
+                jobMatchesContainer.appendChild(jobMatch);
+            });
+            
+            // Highlight recommended jobs in the jobs grid
+            document.querySelectorAll('.job-card').forEach(card => {
+                card.classList.remove('recommended');
+            });
+            
+            topJobs.forEach(job => {
+                const jobCard = document.getElementById(`job-${job.id}`);
+                if (jobCard) {
+                    jobCard.classList.add('recommended');
+                }
+            });
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion(currentQuestion);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (userAnswers[currentQuestion] === null) {
+                alert('Please select an answer before continuing.');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion(currentQuestion);
+            } else {
+                displayResults();
+            }
+        });
+        
+        retakeBtn.addEventListener('click', () => {
+            // Reset test
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            jobScores = {};
+            
+            // Reinitialize job scores
+            jobs.forEach(job => {
+                const scoreKey = job.id === 'flight-attendant' ? 'flightAttendant' : 
+                                job.id === 'waiter' ? 'waiter' : job.id;
+                jobScores[scoreKey] = 0;
+            });
+            
+            // Show questions again
+            questionsContainer.style.display = 'block';
+            document.querySelector('.test-controls').style.display = 'flex';
+            resultsDiv.style.display = 'none';
+            
+            // Remove highlights from job cards
+            document.querySelectorAll('.job-card').forEach(card => {
+                card.classList.remove('recommended');
+            });
+            
+            displayQuestion(currentQuestion);
+            
+            // Scroll to top
+            questionsContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Initialize the test
+        initTest();
+    </script>
+</body>
+</html>
